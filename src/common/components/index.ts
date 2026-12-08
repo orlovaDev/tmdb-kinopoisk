@@ -1,0 +1,5 @@
+export { Header } from "./Header/Header"
+export { Footer } from "./Footer/Footer"
+export { Pagination } from "./Pagination/Pagination"
+export { Loader } from "./Loader/Loader"
+export { RatingBadge } from "./RatingBadge/RatingBadge"

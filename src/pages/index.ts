@@ -1,0 +1,7 @@
+export { MainPage } from "./MainPage/MainPage"
+export { FavoritesPage } from "./FavoritesPage/FavoritesPage"
+export { SearchPage } from "./SearchPage/SearchPage"
+export { CategoryMoviesPage } from "./CategoryMoviesPage/CategoryMoviesPage"
+export { FilteredMoviesPage } from "./FilteredMoviesPage/FilteredMoviesPage"
+export { MovieDetailsPage } from "./MovieDetailsPage/MovieDetailsPage"
+export { NotFoundPage } from "./NotFoundPage/NotFoundPage"

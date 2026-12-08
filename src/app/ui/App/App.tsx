@@ -1,7 +1,9 @@
+import { Header } from "@/common/components"
+
 export const App = () => {
   return (
     <div>
-      <p>Это новый проект </p>
+      <Header />
     </div>
   )
 }
