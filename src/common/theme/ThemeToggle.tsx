@@ -1,16 +1,23 @@
-import { useTheme } from "@/common/theme/index.ts"
 import s from "./ThemeToggle.module.css"
+import { changeThemeModeAC, selectThemeMode } from "@/app/model/appSlice"
+import { useAppDispatch, useAppSelector } from "@/common/hooks"
 
 export const ThemeToggle = () => {
-  const { isDark, toggleTheme } = useTheme()
+  const themeMode = useAppSelector(selectThemeMode)
+  const dispatch = useAppDispatch()
+  const isDark = themeMode === "dark"
+
+  const changeMode = () => {
+    dispatch(changeThemeModeAC({ themeMode: isDark ? "light" : "dark" }))
+  }
 
   return (
     <button
       type="button"
       aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-      data-theme={isDark ? "dark" : "light"}
+      data-theme={themeMode}
       className={s.themeBtn}
-      onClick={toggleTheme}
+      onClick={changeMode}
     >
       {/* Иконка солнца */}
       <svg

@@ -6,9 +6,9 @@ export const baseApi = createApi({
   baseQuery: fetchBaseQuery({
     baseUrl: import.meta.env.VITE_BASE_URL,
     prepareHeaders: headers => {
-      const token = import.meta.env.VITE_ACCESS_TOKEN
-      if (token) {
-        headers.set("Authorization", `Bearer ${token}`)
+      const accessToken = import.meta.env.VITE_ACCESS_TOKEN
+      if (accessToken) {
+        headers.set("Authorization", `Bearer ${accessToken}`)
       }
       return headers
     },
