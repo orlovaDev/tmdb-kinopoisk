@@ -1,9 +1,14 @@
 import { Header } from "@/common/components"
+import { Routing } from "@/common/routing"
+import s from "./App.module.css"
 
 export const App = () => {
   return (
-    <div>
+    <div className={s.appLayout}>
       <Header />
+      <div className={s.layout}>
+        <Routing />
+      </div>
     </div>
   )
 }

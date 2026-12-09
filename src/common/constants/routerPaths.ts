@@ -8,6 +8,5 @@ export const Path = {
   NotFound: "*",
 } as const
 
-// Необязательно, но удобно для ссылок <Link to={...}>:
 export const getCategoryPath = (category: string = "popular") => `/movies/${category}`
 export const getMovieDetailsPath = (id: number | string) => `/movie/${id}`

@@ -2,7 +2,65 @@
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
+
+  /* Backgrounds */
+  --color-bg: #0b100d;
+  --color-header: #111A15;
+  --color-surface: #1a2723;
+  --color-surface-hover: #193B2B;
+
+  /* Accent */
+  --color-accent: #64D477;
+
+  /* Text */
+  --color-text-primary: #E9F0EA;
+  --color-text-secondary: #929B93;
+
+  /* Стекло (тёмная тема — точно ваши значения) */
+  --glass-bg: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.04) 55%,
+    rgba(255, 255, 255, 0.11) 100%
+  );
+  --glass-filter: blur(20px) saturate(200%) brightness(1.08);
+  --glass-border-top: rgba(255, 255, 255, 0.35);
+  --glass-border-left: rgba(255, 255, 255, 0.18);
+  --glass-border-right: rgba(255, 255, 255, 0.12);
+  --glass-border-bottom: rgba(255, 255, 255, 0.08);
+  --glass-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.28),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.45),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.12),
+    inset 0 0 12px rgba(255, 255, 255, 0.06);
 }
+[data-theme="light"] {
+  --color-bg: #e4ebe7;
+  --color-header: #dce5e0;
+  --color-surface: #cbd7d0;
+  --color-surface-hover: #bccbc2;
+  --color-accent: #16853d;
+  --color-text-primary: #141f19;
+  --color-text-secondary: #4c5c53;
+
+  /* Более выразительное нежно-мятное стекло */
+  --glass-bg: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(22, 133, 61, 0.14) 55%,
+    rgba(22, 133, 61, 0.18) 100%
+  );
+  --glass-filter: blur(16px) saturate(140%);
+  --glass-border-top: rgba(255, 255, 255, 0.85);
+  --glass-border-left: rgba(22, 133, 61, 0.28);
+  --glass-border-right: rgba(22, 133, 61, 0.28);
+  --glass-border-bottom: rgba(22, 133, 61, 0.35);
+  --glass-shadow:
+    0 3px 10px rgba(20, 31, 25, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    inset 0 -1px 1px rgba(22, 133, 61, 0.12);
+}
+
 
 *,
 *::before,
@@ -31,6 +89,7 @@ ol {
 a {
   text-decoration: none;
   color: inherit;
+  font-weight: 500
 }
 
 button {
@@ -49,4 +108,11 @@ img {
 input,
 textarea {
   font: inherit;
+}
+
+body {
+  height: 100%;
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
