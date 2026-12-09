@@ -8,3 +8,8 @@
   transition: background-color .3s ease, color .3s ease;
 }
 
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
