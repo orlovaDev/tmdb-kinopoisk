@@ -19,7 +19,6 @@ export const ThemeToggle = () => {
       className={s.themeBtn}
       onClick={changeMode}
     >
-      {/* Иконка солнца */}
       <svg
         className={`${s.icon} ${isDark ? s.iconVisible : s.iconHidden}`}
         width="18"
@@ -35,7 +34,6 @@ export const ThemeToggle = () => {
         <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
       </svg>
 
-      {/* Иконка луны со звёздочкой */}
       <svg
         className={`${s.icon} ${!isDark ? s.iconVisible : s.iconHidden}`}
         width="18"

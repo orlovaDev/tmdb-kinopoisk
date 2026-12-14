@@ -1,0 +1,56 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <!-- Градиент тела персонажа -->
+        <linearGradient id="film-body-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#64D477" />
+            <stop offset="100%" stop-color="#193B2B" />
+        </linearGradient>
+
+        <!-- Золотисто-мятный градиент верхней планки -->
+        <linearGradient id="film-clap-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#eab308" />
+            <stop offset="100%" stop-color="#64D477" />
+        </linearGradient>
+    </defs>
+
+    <g transform="translate(50 34)">
+        <!-- Тело -->
+        <rect x="22" y="48" width="56" height="72" rx="16" fill="url(#film-body-gradient)" />
+
+        <!-- Голова / лицо -->
+        <circle cx="50" cy="60" r="24" fill="#fef9c3" />
+        <ellipse cx="42" cy="54" rx="6" ry="8" fill="#0b100d" />
+        <ellipse cx="58" cy="54" rx="6" ry="8" fill="#0b100d" />
+        <path d="M42 68c3 4 13 4 16 0" stroke="#0b100d" stroke-width="4" stroke-linecap="round" />
+
+        <!-- Ручки -->
+        <path d="M16 102c-10 16-12 30-4 34 8 4 18-4 28-20" stroke="#45A85A" stroke-width="8" stroke-linecap="round" fill="none" />
+        <path d="M84 102c10 16 12 30 4 34-8 4-18-4-28-20" stroke="#45A85A" stroke-width="8" stroke-linecap="round" fill="none" />
+
+        <!-- Хлопушка -->
+        <g transform="translate(-18 10) rotate(-8 50 40)">
+            <rect x="8" y="36" width="84" height="32" rx="6" fill="#111A15" stroke="#2D4A3C" stroke-width="4" />
+            <path d="M16 36h20l-8-16h-20z" fill="#64D477" />
+            <path d="M48 36h20l-8-16h-20z" fill="#E9F0EA" />
+            <path d="M80 36h16l-8-16h-16z" fill="#eab308" />
+
+            <path d="M16 68h20l-8 16h-20z" fill="#3B8C52" />
+            <path d="M48 68h20l-8 16h-20z" fill="#929B93" />
+            <path d="M80 68h16l-8 16h-16z" fill="#ca8a04" />
+        </g>
+
+        <!-- Верхняя часть с лучами -->
+        <g transform="translate(12 -12)">
+            <rect x="26" y="16" width="48" height="16" rx="8" fill="url(#film-clap-gradient)" />
+            <rect x="14" y="20" width="72" height="12" rx="6" fill="#E9F0EA" opacity="0.85" />
+            <path d="M26 16 14 4" stroke="#64D477" stroke-width="6" stroke-linecap="round" />
+            <path d="M38 16 26 4" stroke="#E9F0EA" stroke-width="6" stroke-linecap="round" />
+            <path d="M50 16 38 4" stroke="#64D477" stroke-width="6" stroke-linecap="round" />
+            <path d="M62 16 50 4" stroke="#E9F0EA" stroke-width="6" stroke-linecap="round" />
+            <path d="M74 16 62 4" stroke="#64D477" stroke-width="6" stroke-linecap="round" />
+            <path d="M86 16 74 4" stroke="#E9F0EA" stroke-width="6" stroke-linecap="round" />
+            <circle cx="30" cy="48" r="6" fill="#64D477" />
+            <circle cx="58" cy="48" r="6" fill="#eab308" />
+        </g>
+    </g>
+</svg>
