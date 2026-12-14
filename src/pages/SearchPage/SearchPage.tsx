@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { useSearchParams } from "react-router"
 import { SearchForm } from "@/common/components"
 import layout from "@/common/styles/layout.module.css"
@@ -9,13 +9,15 @@ export const SearchPage = () => {
   const [searchParams, setSearchParams] = useSearchParams()
   const queryParam = searchParams.get("query") ?? ""
 
-  // 2. Локальный стейт для текста внутри инпута
+  // 2. Локальный стейт для инпута + запоминаем предыдущий queryParam из URL
   const [inputValue, setInputValue] = useState(queryParam)
+  const [prevQueryParam, setPrevQueryParam] = useState(queryParam)
 
-  // 3. Если URL изменился извне (например, кнопкой "Назад"), обновляем инпут
-  useEffect(() => {
+  // 3. Если URL изменился извне (например, кнопкой "Назад"), синхронизируем инпут без useEffect
+  if (queryParam !== prevQueryParam) {
+    setPrevQueryParam(queryParam)
     setInputValue(queryParam)
-  }, [queryParam])
+  }
 
   // 4. Обработчик ввода текста (если нажали на крестик и поле очистилось — сбрасываем URL)
   const handleInputChange = (value: string) => {
@@ -51,12 +53,9 @@ export const SearchPage = () => {
           {!queryParam ? (
             <p className={s.emptyMessage}>Enter a movie title to start searching.</p>
           ) : (
-            <section className={s.results}>
-              <div>
-                <h2 className={s.resultsTitle}>Results for "{queryParam}"</h2>
-              </div>
-              {/* Здесь позже будет сетка карточек фильмов по queryParam */}
-            </section>
+            <div className={s.results}>
+              <h2 className={s.resultsTitle}>Results for "{queryParam}"</h2>
+            </div>
           )}
         </section>
       </div>

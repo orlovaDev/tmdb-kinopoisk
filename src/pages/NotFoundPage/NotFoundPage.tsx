@@ -25,4 +25,3 @@ export const NotFoundPage = () => {
     </div>
   )
 }
-6
