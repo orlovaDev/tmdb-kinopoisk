@@ -17,7 +17,7 @@
   --color-text-primary: #E9F0EA;
   --color-text-secondary: #929B93;
 
-  /* Стекло (тёмная тема — точно ваши значения) */
+  /* Стекло (тёмная тема) */
   --glass-bg: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.22) 0%,

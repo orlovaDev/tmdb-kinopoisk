@@ -1,0 +1,57 @@
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+}
+
+.input {
+  flex: 1;
+  min-width: 240px;
+  padding: 12px 16px;
+  border-radius: 999px;
+  font-size: 16px;
+  color: var(--color-text-primary);
+  background-color: rgba(17, 26, 21, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-surface-hover);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.input:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(100, 212, 119, 0.15);
+}
+
+/* Адаптация инпута для светлой темы */
+:global([data-theme="light"]) .input {
+  background-color: rgba(255, 255, 255, 0.85);
+  border-color: var(--color-surface);
+}
+
+.input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+
+  background-color: var(--color-text-secondary);
+
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E")
+  no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E")
+  no-repeat center / contain;
+
+  transition: background-color 0.2s ease;
+}
+
+.input::-webkit-search-cancel-button:hover {
+  background-color: var(--color-text-primary);
+}

@@ -3,10 +3,11 @@ import { NavLink } from "react-router"
 import logo from "@/assets/logo.svg"
 import s from "./Header.module.css"
 import { ThemeToggle } from "@/common/theme"
+import { getCategoryPath } from "@/common/constants/routerPaths.ts"
 
 const navItems = [
   { to: Path.Main, label: "Main" },
-  { to: "/movies/popular", label: "Category movies" },
+  { to: getCategoryPath(), label: "Category movies" },
   { to: Path.FilteredMovies, label: "Filtered movies" },
   { to: Path.Search, label: "Search" },
   { to: Path.Favorites, label: "Favorites" },
