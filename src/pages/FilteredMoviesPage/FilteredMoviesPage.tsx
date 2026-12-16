@@ -1,15 +1,12 @@
-import layout from "@/common/styles/layout.module.css"
+import s from "./FilteredMoviesPage.module.css"
+import { Container } from "@/common/components"
 
 export const FilteredMoviesPage = () => {
   return (
-    <>
-      <div className={layout.wrapper}>
-        <div className={layout.container}>
-          <section className={layout.page}>
-            <h1>Filtered movies</h1>
-          </section>
-        </div>
-      </div>
-    </>
+    <Container>
+      <section className={s.page}>
+        <h1>Filtered movies</h1>
+      </section>
+    </Container>
   )
 }

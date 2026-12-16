@@ -1,0 +1,31 @@
+.moviesSection {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.viewMoreLink {
+  text-decoration: none;
+}
+
+.viewMoreLink:hover {
+  text-decoration: underline;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--movie-grid-columns, 6), minmax(0, 1fr));
+  gap: 24px;
+}

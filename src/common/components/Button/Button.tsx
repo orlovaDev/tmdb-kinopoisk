@@ -2,7 +2,7 @@ import s from "./Button.module.css"
 import type { ComponentPropsWithoutRef, ElementType } from "react"
 
 type ButtonVariant = "primary" | "glass"
-type ButtonSize = "medium" | "large"
+type ButtonSize = "medium" | "large" | "small"
 
 type ButtonProps<T extends ElementType = "button"> = {
   as?: T

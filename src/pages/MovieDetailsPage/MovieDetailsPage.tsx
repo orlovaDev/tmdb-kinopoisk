@@ -1,3 +1,9 @@
+import { Container } from "@/common/components"
+
 export const MovieDetailsPage = () => {
-  return <div></div>
+  return (
+    <Container>
+      <div></div>
+    </Container>
+  )
 }

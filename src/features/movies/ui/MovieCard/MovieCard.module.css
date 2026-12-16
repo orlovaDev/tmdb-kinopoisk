@@ -1,0 +1,110 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.posterFrame {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 2 / 3;
+  background-color: var(--color-surface);
+}
+
+.posterLink {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.card:hover .poster {
+  transform: scale(1.04);
+}
+
+/* Бейдж рейтинга в левом/правом нижнем углу постера */
+.ratingBadge {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.high {
+  background-color: rgba(22, 163, 74, 0.88);
+}
+
+.neutral {
+  background-color: rgba(202, 138, 4, 0.88);
+}
+
+.low {
+  background-color: rgba(220, 38, 38, 0.88);
+}
+
+/* Кнопка-сердечко в правом верхнем углу */
+.favoriteButton {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Показываем сердечко при наведении на карточку или если фильм уже в избранном */
+.posterFrame:hover .favoriteButton,
+.favoriteButtonVisible {
+  opacity: 1;
+}
+
+.favoriteIcon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  transition: fill 0.2s ease, stroke 0.2s ease, transform 0.2s ease;
+}
+
+.favoriteIconActive {
+  fill: #ef4444;
+  stroke: #ef4444;
+}
+
+/* Название фильма под постером */
+.cardTitleLink {
+  text-decoration: none;
+  color: var(--color-text-primary);
+  transition: color 0.2s ease;
+}
+
+.cardTitleLink:hover {
+  color: var(--color-accent);
+}
+
+.cardTitle {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

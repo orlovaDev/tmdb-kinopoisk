@@ -29,12 +29,21 @@
   box-shadow: 0 0 0 3px rgba(100, 212, 119, 0.15);
 }
 
-/* Адаптация инпута для светлой темы */
 :global([data-theme="light"]) .input {
-  background-color: rgba(255, 255, 255, 0.85);
-  border-color: var(--color-surface);
+  background-color: var(--color-header);
+  border: 1px solid rgba(17, 75, 39, 0.16);
+  box-shadow: none;
 }
 
+:global([data-theme="light"]) .input:hover {
+  border-color: rgba(17, 75, 39, 0.28);
+}
+
+:global([data-theme="light"]) .input:focus {
+  background-color: #e6eee9;
+  border-color: rgba(17, 75, 39, 0.42);
+  box-shadow: none;
+}
 .input::-webkit-search-cancel-button {
   -webkit-appearance: none;
   appearance: none;

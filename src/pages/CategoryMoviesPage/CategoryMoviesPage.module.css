@@ -1,0 +1,6 @@
+.page {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  padding-block: 24px;
+}

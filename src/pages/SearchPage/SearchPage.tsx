@@ -1,7 +1,6 @@
 import { useState } from "react"
 import { useSearchParams } from "react-router"
-import { SearchForm } from "@/common/components"
-import layout from "@/common/styles/layout.module.css"
+import { Container, SearchForm } from "@/common/components"
 import s from "./SearchPage.module.css"
 
 export const SearchPage = () => {
@@ -38,27 +37,24 @@ export const SearchPage = () => {
   }
 
   return (
-    <div className={layout.wrapper}>
-      <div className={layout.container}>
-        <section className={s.page}>
-          <h1 className={s.title}>Search Results</h1>
+    <Container>
+      <section className={s.page}>
+        <h1 className={s.title}>Search Results</h1>
 
-          <SearchForm
-            value={inputValue}
-            onChange={handleInputChange}
-            onSubmit={handleSearch}
-            className={layout.formWrapper}
-          />
+        <SearchForm value={inputValue} onChange={handleInputChange} onSubmit={handleSearch} className={s.formWrapper} />
 
-          {!queryParam ? (
-            <p className={s.emptyMessage}>Enter a movie title to start searching.</p>
-          ) : (
-            <div className={s.results}>
-              <h2 className={s.resultsTitle}>Results for "{queryParam}"</h2>
-            </div>
-          )}
-        </section>
-      </div>
-    </div>
+        {!queryParam ? (
+          <p className={s.emptyMessage}>Enter a movie title to start searching.</p>
+        ) : (
+          <div className={s.results}>
+            <h2 className={s.resultsTitle}>Results for "{queryParam}"</h2>
+          </div>
+        )}
+        <div>
+          {/*movies.length === 0*/}
+          <p className="emptyMessage">No matches found for "{queryParam}".</p>
+        </div>
+      </section>
+    </Container>
   )
 }
