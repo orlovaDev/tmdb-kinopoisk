@@ -47,13 +47,13 @@
 }
 
 .primary {
-  background-color: var(--color-accent);
+  background-color: #56d482;
   color: #0b100d;
+  border: 1px solid rgba(22, 133, 61, 0.3);
 }
 
 .primary:hover:not(:disabled) {
-  opacity: 0.9;
-  box-shadow: 0 4px 16px rgba(100, 212, 119, 0.25);
+  background-color: #45c773;
 }
 
 .glass {
@@ -72,18 +72,8 @@
 
 .glass:hover:not(:disabled) {
   color: var(--color-text-primary);
-  /*transform: translateY(-1px);*/
 }
 
-:global([data-theme="light"]) .primary {
-  background-color: #96cfaa;
-  color: #114b27;
-  box-shadow: 0 3px 10px rgba(34, 169, 82, 0.16);
-  border: 1px solid rgba(22, 133, 61, 0.25);
-}
-
-:global([data-theme="light"]) .primary:hover:not(:disabled) {
-  background-color: #82c299;
-  border-color: rgba(17, 75, 39, 0.4);
-  box-shadow: 0 4px 12px rgba(22, 133, 61, 0.22);
+:global([data-theme="light"]) .primary:disabled {
+  opacity: 0.72;
 }
