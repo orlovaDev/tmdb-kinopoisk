@@ -1,13 +1,20 @@
 export type MovieCategory = "popular" | "top_rated" | "upcoming" | "now_playing"
 
 export type Movie = {
-  id: number
-  title: string
+  adult: boolean
   backdrop_path: string | null
-  poster_path: string | null
-  vote_average: number
-  release_date: string
+  genre_ids: number[]
+  id: number
+  original_language: string
+  original_title: string
   overview: string
+  popularity: number
+  poster_path: string | null
+  release_date: string
+  title: string
+  video: boolean
+  vote_average: number
+  vote_count: number
 }
 
 export type MoviesResponse = {

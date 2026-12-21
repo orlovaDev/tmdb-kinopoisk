@@ -4,3 +4,20 @@
   gap: 32px;
   padding-block: 24px;
 }
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.categorySwitchContainer {
+  margin: 20px auto 0;
+}
+
+.categoryButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
