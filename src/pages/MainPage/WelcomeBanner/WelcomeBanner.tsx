@@ -5,11 +5,12 @@ import { SearchForm } from "@/common/components"
 import { useGetMoviesByCategoryQuery } from "@/features/movies/api/moviesApi"
 import s from "./WelcomeBanner.module.css"
 
-const BACKDROP_BASE_URL = "https://image.tmdb.org/t/p/w1280"
+const BACKDROP_BASE_URL = `${import.meta.env.VITE_IMAGE_BASE_URL}/w1280`
 
 export const WelcomeBanner = () => {
   const [query, setQuery] = useState("")
-  const [randomSeed] = useState(() => Math.random())
+  const [randomSeed] = useState(() => Math.random()) // действует железное правило: код во время рендера (включая код внутри useMemo) должен быть «чистым» (pure), без этого кода ругается ESLint
+  // вызывается один раз при первом появлении компонента на экране и запоминает случайное число от 0 до 1 (фон остаётся стабильным до перезагрузки страницы И не меняется при каждой напеч. букве)
   const navigate = useNavigate()
   const { data } = useGetMoviesByCategoryQuery({ category: "popular" })
 

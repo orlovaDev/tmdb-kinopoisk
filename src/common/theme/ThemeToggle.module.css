@@ -29,6 +29,14 @@
     box-shadow 0.25s ease;
 }
 
+.themeBtn:hover {
+  transform: scale(1.06);
+}
+
+.themeBtn:active {
+  transform: scale(0.95);
+}
+
 .themeBtn[data-theme="dark"]:hover {
   color: #fbbf24;
 }
@@ -45,13 +53,15 @@
 .icon {
   position: absolute;
   pointer-events: none;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.25s ease, transform 0.3s ease;
 }
 
 .iconVisible {
   opacity: 1;
+  transform: rotate(0deg) scale(1);
 }
 
 .iconHidden {
   opacity: 0;
+  transform: rotate(-45deg) scale(0.7);
 }

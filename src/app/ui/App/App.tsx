@@ -4,13 +4,14 @@ import s from "./App.module.css"
 import { useAppSelector } from "@/common/hooks"
 import { selectThemeMode } from "@/app/model/appSlice.ts"
 import { useEffect } from "react"
+import { THEME_STORAGE_KEY } from "@/common/constants"
 
 export const App = () => {
   const themeMode = useAppSelector(selectThemeMode)
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", themeMode)
-    localStorage.setItem("theme", themeMode)
+    localStorage.setItem(THEME_STORAGE_KEY, themeMode)
   }, [themeMode])
 
   return (

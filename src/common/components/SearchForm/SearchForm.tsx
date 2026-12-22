@@ -1,6 +1,6 @@
 import { Button } from "@/common/components"
 import s from "./SearchForm.module.css"
-import type { ChangeEvent, FormEvent } from "react"
+import type { ChangeEvent, SubmitEvent } from "react"
 
 type SearchFormProps = {
   value: string
@@ -17,7 +17,7 @@ export const SearchForm = ({
   placeholder = "Search for a movie",
   className,
 }: SearchFormProps) => {
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault()
     onSubmit()
   }

@@ -1,9 +1,8 @@
-import { Path } from "@/common/constants"
+import { getCategoryPath, Path } from "@/common/constants"
 import { NavLink } from "react-router"
 import logo from "@/assets/logo.svg"
 import s from "./Header.module.css"
 import { ThemeToggle } from "@/common/theme"
-import { getCategoryPath } from "@/common/constants/routerPaths.ts"
 
 const navItems = [
   { to: Path.Main, label: "Main" },

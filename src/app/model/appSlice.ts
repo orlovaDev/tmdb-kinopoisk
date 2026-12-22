@@ -1,11 +1,10 @@
 import { createSlice } from "@reduxjs/toolkit"
+import { THEME_STORAGE_KEY } from "@/common/constants"
 
 export type ThemeMode = "dark" | "light"
 
-const STORAGE_KEY = "theme"
-
 const getInitialTheme = (): ThemeMode => {
-  const saved = localStorage.getItem(STORAGE_KEY)
+  const saved = localStorage.getItem(THEME_STORAGE_KEY)
   return saved === "light" || saved === "dark" ? saved : "dark"
 }
 

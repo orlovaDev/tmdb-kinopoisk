@@ -1,7 +1,7 @@
-import { getCategoryPath } from "@/common/constants/routerPaths"
 import { useGetMoviesByCategoryQuery } from "@/features/movies/api/moviesApi"
 import { MovieCard, MoviesSection } from "@/features/movies/ui"
 import s from "./MoviesCategoriesSection.module.css"
+import { getCategoryPath } from "@/common/constants"
 
 export const MoviesCategoriesSection = () => {
   const { data: popularData } = useGetMoviesByCategoryQuery({ category: "popular" })

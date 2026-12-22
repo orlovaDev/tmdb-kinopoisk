@@ -1,10 +1,10 @@
 import { Link } from "react-router"
 import { Button } from "@/common/components"
-import { getMovieDetailsPath } from "@/common/constants/routerPaths"
 import type { Movie } from "@/features/movies/api/moviesApi.types"
 import s from "./MovieCard.module.css"
+import { getMovieDetailsPath } from "@/common/constants"
 
-const POSTER_BASE_URL = "https://image.tmdb.org/t/p/w342"
+const POSTER_BASE_URL = `${import.meta.env.VITE_IMAGE_BASE_URL}/w342`
 const FALLBACK_POSTER = "https://placehold.co/342x513/1a2723/929B93?text=No+Poster"
 
 type MovieCardProps = {
