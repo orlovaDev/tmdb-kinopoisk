@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="342" height="513" viewBox="0 0 342 513">
+    <rect width="342" height="513" fill="#1a2723" />
+    <text
+            x="50%"
+            y="50%"
+            dominant-baseline="middle"
+            text-anchor="middle"
+            fill="#929B93"
+            font-family="system-ui, -apple-system, sans-serif"
+            font-size="25"
+            font-weight="600"
+    >
+        No Poster
+    </text>
+</svg>

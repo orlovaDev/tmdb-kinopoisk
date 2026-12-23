@@ -3,9 +3,9 @@ import { Button } from "@/common/components"
 import type { Movie } from "@/features/movies/api/moviesApi.types"
 import s from "./MovieCard.module.css"
 import { getMovieDetailsPath } from "@/common/constants"
+import fallbackPoster from "@/assets/no-poster.svg"
 
 const POSTER_BASE_URL = `${import.meta.env.VITE_IMAGE_BASE_URL}/w342`
-const FALLBACK_POSTER = "https://placehold.co/342x513/1a2723/929B93?text=No+Poster"
 
 type MovieCardProps = {
   movie: Movie
@@ -18,7 +18,7 @@ export const MovieCard = ({ movie, isFavorite = false, onToggleFavorite }: Movie
 
   const ratingColorClass = rating >= 7 ? s.high : rating >= 5 ? s.neutral : s.low
 
-  const posterUrl = movie.poster_path ? `${POSTER_BASE_URL}${movie.poster_path}` : FALLBACK_POSTER
+  const posterUrl = movie.poster_path ? `${POSTER_BASE_URL}${movie.poster_path}` : fallbackPoster
 
   return (
     <article className={s.card}>

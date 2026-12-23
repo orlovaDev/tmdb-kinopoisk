@@ -10,7 +10,14 @@ export const moviesApi = baseApi.injectEndpoints({
       }),
       providesTags: ["Movies"],
     }),
+    searchMovies: build.query<MoviesResponse, { query: string; page?: number }>({
+      query: ({ query, page = 1 }) => ({
+        url: `/search/movie`,
+        params: { query, page },
+      }),
+      providesTags: ["Movies"],
+    }),
   }),
 })
 
-export const { useGetMoviesByCategoryQuery } = moviesApi
+export const { useGetMoviesByCategoryQuery, useSearchMoviesQuery } = moviesApi

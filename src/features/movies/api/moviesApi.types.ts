@@ -2,18 +2,18 @@ export type MovieCategory = "popular" | "top_rated" | "upcoming" | "now_playing"
 
 export type Movie = {
   adult: boolean
-  backdrop_path: string | null
+  backdrop_path: string | null // (Бэкдроп / Задник)
   genre_ids: number[]
   id: number
   original_language: string
   original_title: string
   overview: string
   popularity: number
-  poster_path: string | null
+  poster_path: string | null //(Постер / Обложка)
   release_date: string
   title: string
   video: boolean
-  vote_average: number
+  vote_average: number // рейтинг
   vote_count: number
 }
 

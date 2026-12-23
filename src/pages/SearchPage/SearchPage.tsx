@@ -1,6 +1,8 @@
 import { useState } from "react"
 import { useSearchParams } from "react-router"
 import { Container, SearchForm } from "@/common/components"
+import { useSearchMoviesQuery } from "@/features/movies/api/moviesApi"
+import { MovieCard } from "@/features/movies/ui"
 import s from "./SearchPage.module.css"
 
 export const SearchPage = () => {
@@ -14,6 +16,10 @@ export const SearchPage = () => {
     setPrevQueryParam(queryParam)
     setInputValue(queryParam)
   }
+
+  const { data, isFetching } = useSearchMoviesQuery({ query: queryParam }, { skip: !queryParam.trim() })
+
+  const movies = data?.results ?? []
 
   const handleInputChange = (value: string) => {
     setInputValue(value)
@@ -43,12 +49,20 @@ export const SearchPage = () => {
         ) : (
           <div className={s.results}>
             <h2 className={s.resultsTitle}>Results for "{queryParam}"</h2>
+
+            {isFetching ? (
+              <p className={s.emptyMessage}>Loading...</p>
+            ) : movies.length === 0 ? (
+              <p className={s.emptyMessage}>No matches found for "{queryParam}".</p>
+            ) : (
+              <div className={s.grid}>
+                {movies.map(movie => (
+                  <MovieCard key={movie.id} movie={movie} />
+                ))}
+              </div>
+            )}
           </div>
         )}
-        <div>
-          {/*movies.length === 0*/}
-          <p className="emptyMessage">No matches found for "{queryParam}".</p>
-        </div>
       </section>
     </Container>
   )
