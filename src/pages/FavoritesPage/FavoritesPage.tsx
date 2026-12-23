@@ -5,7 +5,7 @@ export const FavoritesPage = () => {
   return (
     <Container>
       <section className={s.page}>
-        <h1 className={s.title}>Favorites</h1>
+        <h1 className={s.title}>Favorites Movies</h1>
         <p className={s.message}>Add movies to favorites to see them on this page.</p>
       </section>
     </Container>

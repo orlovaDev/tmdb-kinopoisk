@@ -2,22 +2,22 @@
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
-
-  /* Backgrounds */
   --color-bg: #0b100d;
-  /*--color-bg: #0f172a;*/
   --color-header: #111A15;
   --color-surface: #1a2723;
   --color-surface-hover: #193B2B;
 
-  /* Accent */
+  /**/
+  --btn-primary-bg: #64D477;
+  --btn-primary-hover: #8be29a;
+  --btn-primary-text: #0b100d;
+  /**/
+
   --color-accent: #64D477;
 
-  /* Text */
   --color-text-primary: #E9F0EA;
   --color-text-secondary: #929B93;
 
-  /* Стекло (тёмная тема) */
   --glass-bg: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.22) 0%,
@@ -44,7 +44,12 @@
   --color-text-primary: #141f19;
   --color-text-secondary: #4c5c53;
 
-  /* Более выразительное нежно-мятное стекло */
+  /**/
+  --btn-primary-bg: #5ec97e;
+  --btn-primary-hover: #79d896;
+  --btn-primary-text: #0c1f14;
+  /**/
+
   --glass-bg: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.72) 0%,
@@ -61,7 +66,6 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.8),
     inset 0 -1px 1px rgba(22, 133, 61, 0.12);
 }
-
 
 *,
 *::before,

@@ -40,10 +40,11 @@
 }
 
 :global([data-theme="light"]) .input:focus {
-  background-color: #e6eee9;
-  border-color: rgba(17, 75, 39, 0.42);
-  box-shadow: none;
+  background-color: #edf3f0;
+  border-color: #5ec97e;
+  box-shadow: 0 0 0 3px rgba(22, 133, 61, 0.24);
 }
+
 .input::-webkit-search-cancel-button {
   -webkit-appearance: none;
   appearance: none;
