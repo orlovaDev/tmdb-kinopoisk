@@ -14,9 +14,9 @@ type MovieCardProps = {
 }
 
 export const MovieCard = ({ movie, isFavorite = false, onToggleFavorite }: MovieCardProps) => {
-  const rating = Number(movie.vote_average.toFixed(1))
+  const rating = movie.vote_average ? movie.vote_average.toFixed(1) : "0"
 
-  const ratingColorClass = rating >= 7 ? s.high : rating >= 5 ? s.neutral : s.low
+  const ratingColorClass = movie.vote_average >= 7 ? s.high : movie.vote_average >= 5 ? s.neutral : s.low
 
   const posterUrl = movie.poster_path ? `${POSTER_BASE_URL}${movie.poster_path}` : fallbackPoster
 

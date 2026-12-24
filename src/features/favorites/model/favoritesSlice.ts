@@ -31,7 +31,7 @@ export const favoritesSlice = createSlice({
       if (index !== -1) {
         state.movies.splice(index, 1)
       } else {
-        state.movies.push(action.payload)
+        state.movies.unshift(action.payload)
       }
 
       saveFavoritesToStorage(state.movies)
