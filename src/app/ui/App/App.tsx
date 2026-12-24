@@ -1,4 +1,4 @@
-import { Footer, Header } from "@/common/components"
+import { Footer, Header, ScrollToTop } from "@/common/components"
 import { Routing } from "@/common/routing"
 import s from "./App.module.css"
 import { useAppSelector } from "@/common/hooks"
@@ -16,6 +16,7 @@ export const App = () => {
 
   return (
     <div className={s.appLayout}>
+      <ScrollToTop />
       <Header />
       <main className={s.main}>
         <Routing />

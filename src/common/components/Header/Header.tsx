@@ -1,8 +1,9 @@
 import { getCategoryPath, Path } from "@/common/constants"
-import { NavLink } from "react-router"
+import { NavLink, useLocation } from "react-router"
 import logo from "@/assets/logo.svg"
 import s from "./Header.module.css"
 import { ThemeToggle } from "@/common/theme"
+import { useFavorites } from "@/features/favorites/model/useFavorites"
 
 const navItems = [
   { to: Path.Main, label: "Main" },
@@ -13,6 +14,9 @@ const navItems = [
 ]
 
 export const Header = () => {
+  const { pathname } = useLocation()
+  const { favoriteMovies } = useFavorites()
+
   return (
     <header className={s.header}>
       <div className={s.container}>
@@ -26,9 +30,15 @@ export const Header = () => {
                 <NavLink
                   to={item.to}
                   end={item.to === Path.Main}
-                  className={({ isActive }) => `${s.link} ${isActive ? s.activeLink : ""}`}
+                  className={({ isActive }) => {
+                    const isCategoryRoute = item.label === "Category movies" && pathname.startsWith("/movies/")
+                    return `${s.link} ${isActive || isCategoryRoute ? s.activeLink : ""}`
+                  }}
                 >
                   {item.label}
+                  {item.to === Path.Favorites && favoriteMovies.length > 0 && (
+                    <span className={s.badge}>{favoriteMovies.length}</span>
+                  )}
                 </NavLink>
                 {index < navItems.length - 1 && (
                   <span className={s.separator} aria-hidden="true">

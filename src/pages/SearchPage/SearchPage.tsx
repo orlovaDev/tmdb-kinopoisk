@@ -1,41 +1,10 @@
-import { useState } from "react"
-import { useSearchParams } from "react-router"
 import { Container, SearchForm } from "@/common/components"
-import { useSearchMoviesQuery } from "@/features/movies/api/moviesApi"
-import { MovieCard } from "@/features/movies/ui"
+import { MoviesGrid } from "@/features/movies/ui"
 import s from "./SearchPage.module.css"
+import { useMovieSearch } from "@/pages/SearchPage/useMovieSearch.ts"
 
 export const SearchPage = () => {
-  const [searchParams, setSearchParams] = useSearchParams()
-  const queryParam = searchParams.get("query") ?? ""
-
-  const [inputValue, setInputValue] = useState(queryParam)
-  const [prevQueryParam, setPrevQueryParam] = useState(queryParam)
-
-  if (queryParam !== prevQueryParam) {
-    setPrevQueryParam(queryParam)
-    setInputValue(queryParam)
-  }
-
-  const { data, isFetching } = useSearchMoviesQuery({ query: queryParam }, { skip: !queryParam.trim() })
-
-  const movies = data?.results ?? []
-
-  const handleInputChange = (value: string) => {
-    setInputValue(value)
-    if (value === "") {
-      setSearchParams({})
-    }
-  }
-
-  const handleSearch = () => {
-    const trimmed = inputValue.trim()
-    if (!trimmed) {
-      setSearchParams({})
-      return
-    }
-    setSearchParams({ query: trimmed })
-  }
+  const { handleInputChange, inputValue, handleSearch, queryParam, isFetching, movies } = useMovieSearch()
 
   return (
     <Container>
@@ -55,11 +24,7 @@ export const SearchPage = () => {
             ) : movies.length === 0 ? (
               <p className={s.emptyMessage}>No matches found for "{queryParam}".</p>
             ) : (
-              <div className={s.grid}>
-                {movies.map(movie => (
-                  <MovieCard key={movie.id} movie={movie} />
-                ))}
-              </div>
+              <MoviesGrid movies={movies} />
             )}
           </div>
         )}

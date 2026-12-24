@@ -79,6 +79,21 @@
   outline-offset: 2px;
 }
 
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+}
+
 .separator {
   color: var(--color-surface-hover);
   align-self: center;

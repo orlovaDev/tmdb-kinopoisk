@@ -1,9 +1,9 @@
 import { Link } from "react-router"
-import { Button } from "@/common/components"
-import type { Movie } from "@/features/movies/api/moviesApi.types"
+import type { Movie } from "@/features/movies/api/moviesApi.types.ts"
 import s from "./MovieCard.module.css"
 import { getMovieDetailsPath } from "@/common/constants"
 import fallbackPoster from "@/assets/no-poster.svg"
+import { FavoriteButton } from "@/features/favorites/ui/FavoriteButton/FavoriteButton.tsx"
 
 const POSTER_BASE_URL = `${import.meta.env.VITE_IMAGE_BASE_URL}/w342`
 
@@ -29,27 +29,11 @@ export const MovieCard = ({ movie, isFavorite = false, onToggleFavorite }: Movie
             {rating}
           </span>
         </Link>
-
-        <Button
-          type="button"
-          variant="glass"
-          size="small"
-          className={`${s.favoriteButton} ${isFavorite ? s.favoriteButtonVisible : ""}`}
-          aria-pressed={isFavorite}
-          aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
-          title={isFavorite ? "Remove from favorites" : "Add to favorites"}
+        <FavoriteButton
+          isFavorite={isFavorite}
           onClick={() => onToggleFavorite?.(movie)}
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-            focusable="false"
-            className={`${s.favoriteIcon} ${isFavorite ? s.favoriteIconActive : ""}`}
-          >
-            <path d="M12 21.35 10.55 20.03C5.4 15.36 2 12.27 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 0.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.77-3.4 6.86-8.55 11.54L12 21.35z" />
-          </svg>
-        </Button>
+          className={`${s.cardFavoriteButton} ${isFavorite ? s.cardFavoriteButtonVisible : ""}`}
+        />
       </div>
 
       <Link className={s.cardTitleLink} to={getMovieDetailsPath(movie.id)}>
