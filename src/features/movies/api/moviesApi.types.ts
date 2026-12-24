@@ -23,3 +23,25 @@ export type MoviesResponse = {
   total_pages: number
   total_results: number
 }
+
+export type Genre = {
+  id: number
+  name: string
+}
+
+export type MovieDetails = Movie & {
+  runtime: number | null
+  genres: Genre[]
+}
+
+export type CastMember = {
+  id: number
+  name: string
+  character: string
+  profile_path: string | null
+}
+
+export type MovieCreditsResponse = {
+  id: number
+  cast: CastMember[]
+}

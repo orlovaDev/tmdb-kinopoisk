@@ -1,5 +1,10 @@
 import { baseApi } from "@/app/api/baseApi"
-import type { MovieCategory, MoviesResponse } from "@/features/movies/api/moviesApi.types.ts"
+import type {
+  MovieCategory,
+  MovieCreditsResponse,
+  MovieDetails,
+  MoviesResponse,
+} from "@/features/movies/api/moviesApi.types.ts"
 
 export const moviesApi = baseApi.injectEndpoints({
   endpoints: build => ({
@@ -17,7 +22,25 @@ export const moviesApi = baseApi.injectEndpoints({
       }),
       providesTags: ["Movies"],
     }),
+    getMovieDetails: build.query<MovieDetails, string>({
+      query: id => `/movie/${id}`,
+      providesTags: ["Movies"],
+    }),
+    getMovieCredits: build.query<MovieCreditsResponse, string>({
+      query: id => `/movie/${id}/credits`,
+      providesTags: ["Movies"],
+    }),
+    getSimilarMovies: build.query<MoviesResponse, string>({
+      query: id => `/movie/${id}/similar`,
+      providesTags: ["Movies"],
+    }),
   }),
 })
 
-export const { useGetMoviesByCategoryQuery, useSearchMoviesQuery } = moviesApi
+export const {
+  useGetMoviesByCategoryQuery,
+  useSearchMoviesQuery,
+  useGetMovieDetailsQuery,
+  useGetMovieCreditsQuery,
+  useGetSimilarMoviesQuery,
+} = moviesApi

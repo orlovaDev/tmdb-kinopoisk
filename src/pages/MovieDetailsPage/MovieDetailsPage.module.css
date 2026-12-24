@@ -5,3 +5,30 @@
   padding-block: 24px;
 }
 
+.content {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 32px;
+}
+
+.wrapper {
+  width: 100%;
+  max-width: 320px;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 24px
+}
+
+.image {
+  width: 100%;
+  display: block;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgb(var(--color-text-primary));
+  object-fit: cover;
+}
+
+
+
