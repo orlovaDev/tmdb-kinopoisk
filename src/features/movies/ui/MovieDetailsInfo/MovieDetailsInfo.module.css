@@ -1,0 +1,102 @@
+.content {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 32px;
+}
+
+.wrapper {
+  width: 100%;
+  max-width: 320px;
+}
+
+.image {
+  width: 100%;
+  display: block;
+  border-radius: 16px;
+  object-fit: cover;
+  box-shadow: 0 0 15px 2px color-mix(in srgb, var(--color-accent) 20%, transparent);
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 24px
+}
+
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: nowrap;
+}
+
+.title {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  flex: 1;
+  min-width: 0;
+}
+
+.button {
+  flex-shrink: 0;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 16px;
+  color: var(--color-text-secondary);
+}
+
+.meta-item {
+  font-weight: 500;
+}
+
+.text {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.genresSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.genresTitle {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background-color: var(--color-surface);
+  font-size: 14px;
+  color: var(--color-text-primary);
+}

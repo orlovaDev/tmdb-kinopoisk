@@ -2,3 +2,7 @@ export { MoviesCategoriesSection } from "./MoviesCategoriesSection/MoviesCategor
 export { MoviesGrid } from "./MoviesGrid/MoviesGrid"
 export { MoviesSection } from "./MoviesSection/MoviesSection"
 export { MovieCard } from "./MovieCard/MovieCard"
+export { RatingBadge } from "./RatingBadge/RatingBadge"
+export { MovieDetailsInfo } from "./MovieDetailsInfo/MovieDetailsInfo"
+export { MovieCast } from "./MovieCast/MovieCast"
+export { SimilarMovies } from "./SimilarMovies/SimilarMovies"

@@ -4,7 +4,7 @@ import s from "./MovieCard.module.css"
 import { getMovieDetailsPath } from "@/common/constants"
 import fallbackPoster from "@/assets/no-poster.svg"
 import { FavoriteButton } from "@/features/favorites/ui/FavoriteButton/FavoriteButton.tsx"
-import { RatingBadge } from "@/features/movies/ui/RatingBadge/RatingBadge.tsx"
+import { RatingBadge } from "@/features/movies/ui"
 
 const POSTER_BASE_URL = `${import.meta.env.VITE_IMAGE_BASE_URL}/w342`
 
