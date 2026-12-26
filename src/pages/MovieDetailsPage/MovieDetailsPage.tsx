@@ -76,8 +76,8 @@ export const MovieDetailsPage = () => {
             <p className={s.text}>{movie.overview || "No description available."}</p>
 
             {movie.genres.length > 0 && (
-              <div className={s.section}>
-                <h2 className={s.title}>Genres</h2>
+              <div className={s.genresSection}>
+                <h2 className={s.genresTitle}>Genres</h2>
                 <ul className={s.list}>
                   {movie.genres.map(genre => (
                     <li key={genre.id} className={s.item}>
@@ -91,9 +91,9 @@ export const MovieDetailsPage = () => {
         </div>
 
         {castList.length > 0 && (
-          <section className={s.section}>
-            <div className={s.header}>
-              <h2 className={s.title}>Cast</h2>
+          <section className={s.castSection}>
+            <div className={s.castHeader}>
+              <h2 className={s.castTitle}>Cast</h2>
             </div>
             <div className={s.grid}>
               {castList.map(actor => (
@@ -117,11 +117,11 @@ export const MovieDetailsPage = () => {
         )}
 
         {similarMovies.length > 0 && (
-          <section className={s.section}>
-            <div className={s.header}>
-              <h2 className={s.title}>Similar Movies</h2>
+          <section className={s.similarMoviesSection}>
+            <div className={s.similarMoviesHeader}>
+              <h2 className={s.similarMoviesTitle}>Similar Movies</h2>
             </div>
-            <MoviesGrid movies={similarMovies} />
+            <MoviesGrid movies={similarMovies} className={s.similarGrid} />
           </section>
         )}
       </section>
