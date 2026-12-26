@@ -9,6 +9,7 @@ import {
 } from "@/features/movies/api/moviesApi"
 import { MoviesGrid } from "@/features/movies/ui"
 import s from "./MovieDetailsPage.module.css"
+import { RatingBadge } from "@/features/movies/ui/RatingBadge/RatingBadge.tsx"
 
 const POSTER_BASE_URL = `${import.meta.env.VITE_IMAGE_BASE_URL}/w500`
 const AVATAR_BASE_URL = `${import.meta.env.VITE_IMAGE_BASE_URL}/w185`
@@ -46,8 +47,6 @@ export const MovieDetailsPage = () => {
 
   const posterUrl = movie.poster_path ? `${POSTER_BASE_URL}${movie.poster_path}` : fallbackPoster
   const releaseYear = movie.release_date ? movie.release_date.slice(0, 4) : "—"
-  const rating = movie.vote_average ? movie.vote_average.toFixed(1) : "0"
-  const ratingColorClass = movie.vote_average >= 7 ? s.positive : movie.vote_average >= 5 ? s.neutral : s.negative
 
   const castList = credits?.cast.slice(0, 6) ?? []
   const similarMovies = similar?.results.slice(0, 6) ?? []
@@ -63,15 +62,13 @@ export const MovieDetailsPage = () => {
             <header className={s.header}>
               <div className={s.top}>
                 <h1 className={s.title}>{movie.title}</h1>
-                <Button type="button" variant="primary" size="small" onClick={() => navigate(-1)}>
+                <Button type="button" variant="primary" size="small" className={s.button} onClick={() => navigate(-1)}>
                   Back
                 </Button>
               </div>
               <div className={s.meta}>
                 <span className={s.metaItem}>Release year: {releaseYear}</span>
-                <span className={`${s.badge} ${ratingColorClass} ${s.ratingBadge}`} aria-label={`Rating: ${rating}`}>
-                  {rating}
-                </span>
+                <RatingBadge rating={movie.vote_average} />
                 <span className={s.metaItem}>Runtime: {formatRuntime(movie.runtime)}</span>
               </div>
             </header>
