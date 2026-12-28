@@ -7,14 +7,13 @@ type SimilarMoviesProps = {
 }
 
 export const SimilarMovies = ({ movies }: SimilarMoviesProps) => {
-  if (movies.length > 0) {
-    return (
-      <section className={s.similarMoviesSection}>
-        <div className={s.similarMoviesHeader}>
-          <h2 className={s.similarMoviesTitle}>Similar Movies</h2>
-        </div>
-        <MoviesGrid movies={movies} className={s.similarGrid} />
-      </section>
-    )
-  }
+  if (movies.length === 0) return null
+  return (
+    <section className={s.similarMoviesSection}>
+      <div className={s.similarMoviesHeader}>
+        <h2 className={s.similarMoviesTitle}>Similar Movies</h2>
+      </div>
+      <MoviesGrid movies={movies} className={s.similarGrid} />
+    </section>
+  )
 }

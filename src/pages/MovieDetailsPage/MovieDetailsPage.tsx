@@ -6,9 +6,8 @@ import {
   useGetMovieDetailsQuery,
   useGetSimilarMoviesQuery,
 } from "@/features/movies/api/moviesApi"
-import { MovieCast, SimilarMovies } from "@/features/movies/ui"
+import { MovieCast, MovieDetailsInfo, SimilarMovies } from "@/features/movies/ui"
 import s from "./MovieDetailsPage.module.css"
-import { MovieDetailsInfo } from "@/features/movies/ui/MovieDetailsInfo/MovieDetailsInfo.tsx"
 
 export const MovieDetailsPage = () => {
   const { id } = useParams<{ id: string }>()
@@ -34,7 +33,7 @@ export const MovieDetailsPage = () => {
   }
 
   const castList = credits?.cast.slice(0, 6) ?? []
-  const similarMovies = similar?.results.slice(0, 6) ?? []
+  const similarMovies = similar?.results.slice(0, 12) ?? []
 
   return (
     <Container>

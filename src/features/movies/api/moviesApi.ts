@@ -1,5 +1,7 @@
 import { baseApi } from "@/app/api/baseApi"
 import type {
+  DiscoverMoviesParams,
+  GenresResponse,
   MovieCategory,
   MovieCreditsResponse,
   MovieDetails,
@@ -23,7 +25,9 @@ export const moviesApi = baseApi.injectEndpoints({
       providesTags: ["Movies"],
     }),
     getMovieDetails: build.query<MovieDetails, string>({
-      query: id => `/movie/${id}`,
+      query: id => {
+        return `/movie/${id}`
+      },
       providesTags: ["Movies"],
     }),
     getMovieCredits: build.query<MovieCreditsResponse, string>({
@@ -32,6 +36,16 @@ export const moviesApi = baseApi.injectEndpoints({
     }),
     getSimilarMovies: build.query<MoviesResponse, string>({
       query: id => `/movie/${id}/similar`,
+      providesTags: ["Movies"],
+    }),
+    getGenres: build.query<GenresResponse, void>({
+      query: () => `/genre/movie/list`,
+    }),
+    discoverMovies: build.query<MoviesResponse, DiscoverMoviesParams>({
+      query: params => ({
+        url: `/discover/movie`,
+        params,
+      }),
       providesTags: ["Movies"],
     }),
   }),
@@ -43,4 +57,6 @@ export const {
   useGetMovieDetailsQuery,
   useGetMovieCreditsQuery,
   useGetSimilarMoviesQuery,
+  useGetGenresQuery,
+  useDiscoverMoviesQuery,
 } = moviesApi
