@@ -9,7 +9,6 @@ export const MovieDetailsSkeleton = () => {
   return (
     <Container>
       <section className={pageStyles.section}>
-        {/* Верхний блок с постером и описанием */}
         <div className={infoStyles.content}>
           <div className={infoStyles.wrapper}>
             <Skeleton height={450} borderRadius={16} />
@@ -26,7 +25,6 @@ export const MovieDetailsSkeleton = () => {
           </div>
         </div>
 
-        {/* Блок актёров (Cast) */}
         <section className={castStyles.castSection}>
           <Skeleton width={120} height={28} style={{ marginBottom: 16 }} />
           <div className={castStyles.grid}>
@@ -39,8 +37,6 @@ export const MovieDetailsSkeleton = () => {
             ))}
           </div>
         </section>
-
-        {/* Блок похожих фильмов */}
         <section>
           <Skeleton width={180} height={28} style={{ marginBottom: 16 }} />
           <MoviesGridSkeleton count={6} />

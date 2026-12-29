@@ -43,7 +43,6 @@ export const movieCreditsResponseSchema = z.object({
   cast: z.array(castMemberSchema),
 })
 
-// Типы выводятся автоматически
 export type Movie = z.infer<typeof movieSchema>
 export type MoviesResponse = z.infer<typeof moviesResponseSchema>
 export type Genre = z.infer<typeof genreSchema>

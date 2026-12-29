@@ -1,8 +1,11 @@
-import { isRejected, type Middleware } from "@reduxjs/toolkit"
+import { createListenerMiddleware, isRejected } from "@reduxjs/toolkit"
 import { toast } from "react-toastify"
 
-export const rtkQueryErrorLogger: Middleware = () => next => action => {
-  if (isRejected(action)) {
+export const errorListenerMiddleware = createListenerMiddleware()
+
+errorListenerMiddleware.startListening({
+  matcher: isRejected,
+  effect: action => {
     const error = (action.payload ?? action.error) as {
       status?: number | string
       data?: { status_message?: string }
@@ -24,7 +27,5 @@ export const rtkQueryErrorLogger: Middleware = () => next => action => {
     }
 
     toast.error(message, { toastId: message })
-  }
-
-  return next(action)
-}
+  },
+})
