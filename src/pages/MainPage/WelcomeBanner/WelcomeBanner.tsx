@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react"
+import Skeleton from "react-loading-skeleton"
 import { useNavigate } from "react-router"
-import { Path } from "@/common/constants"
 import { SearchForm } from "@/common/components"
+import { Path } from "@/common/constants"
 import { useGetMoviesByCategoryQuery } from "@/features/movies/api/moviesApi"
 import s from "./WelcomeBanner.module.css"
 
@@ -9,10 +10,9 @@ const BACKDROP_BASE_URL = `${import.meta.env.VITE_IMAGE_BASE_URL}/w1280`
 
 export const WelcomeBanner = () => {
   const [query, setQuery] = useState("")
-  const [randomSeed] = useState(() => Math.random()) // действует железное правило: код во время рендера (включая код внутри useMemo) должен быть «чистым» (pure), без этого кода ругается ESLint
-  // вызывается один раз при первом появлении компонента на экране и запоминает случайное число от 0 до 1 (фон остаётся стабильным до перезагрузки страницы И не меняется при каждой напеч. букве)
+  const [randomSeed] = useState(() => Math.random())
   const navigate = useNavigate()
-  const { data } = useGetMoviesByCategoryQuery({ category: "popular" })
+  const { data, isLoading } = useGetMoviesByCategoryQuery({ category: "popular" })
 
   const backdropUrl = useMemo(() => {
     const moviesWithBackdrop = data?.results.filter(movie => movie.backdrop_path)
@@ -25,6 +25,14 @@ export const WelcomeBanner = () => {
   const handleSearch = () => {
     if (!query.trim()) return
     navigate(`${Path.Search}?query=${encodeURIComponent(query.trim())}`)
+  }
+
+  if (isLoading) {
+    return (
+      <section className={s.heroSection}>
+        <Skeleton height="100%" width="100%" borderRadius={16} />
+      </section>
+    )
   }
 
   return (

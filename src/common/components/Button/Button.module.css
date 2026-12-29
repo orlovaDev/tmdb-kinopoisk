@@ -48,7 +48,7 @@
 
 .primary {
   background-color: var(--btn-primary-bg);
-  color: var(--btn-primary-text);
+  color: var(--color-text-primary);
 }
 
 .primary:hover:not(:disabled) {

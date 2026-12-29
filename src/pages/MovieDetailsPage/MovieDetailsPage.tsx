@@ -6,7 +6,7 @@ import {
   useGetMovieDetailsQuery,
   useGetSimilarMoviesQuery,
 } from "@/features/movies/api/moviesApi"
-import { MovieCast, MovieDetailsInfo, SimilarMovies } from "@/features/movies/ui"
+import { MovieCast, MovieDetailsInfo, MovieDetailsSkeleton, SimilarMovies } from "@/features/movies/ui"
 import s from "./MovieDetailsPage.module.css"
 
 export const MovieDetailsPage = () => {
@@ -17,11 +17,7 @@ export const MovieDetailsPage = () => {
   const { data: similar } = useGetSimilarMoviesQuery(id ?? skipToken)
 
   if (isLoading) {
-    return (
-      <Container>
-        <p>Loading...</p>
-      </Container>
-    )
+    return <MovieDetailsSkeleton />
   }
 
   if (isError || !movie) {

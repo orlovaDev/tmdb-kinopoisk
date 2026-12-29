@@ -25,9 +25,10 @@ export const CategorySwitch = ({ activeCategory, items }: CategorySwitchProps) =
               key={item.to}
               as={NavLink}
               to={item.to}
-              variant="primary"
+              variant={"primary"}
               size="small"
-              className={isActive ? s.activeButton : undefined}
+              aria-current={isActive ? "page" : undefined}
+              className={`${s.categoryButton} ${isActive ? s.activeButton : ""}`}
             >
               {item.label}
             </Button>
